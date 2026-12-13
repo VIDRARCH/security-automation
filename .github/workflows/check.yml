@@ -15,3 +15,20 @@ jobs:
       - name: Reject private key headers and common token formats
         run: |
           if git grep -nIlE -- '-----BEGIN ([A-Z0-9 ]+ )?PRIVATE KEY-----|gh[pousr]_[a-zA-Z0-9]{36}|github_pat_[a-zA-Z0-9_]{80,}' ; then exit 1; else test $? = 1; fi
+  windows:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Validate collector schema on hosted Windows
+        shell: powershell
+        run: |
+          $states = .\Collect.ps1 | ConvertFrom-Json
+          if ($states.Count -ne 6) { throw "Missing states" }
+          foreach ($s in $states) {
+            if ($null -ne $s.enabled -and $s.enabled -isnot [bool]) { throw "Invalid state" }
+          }
+          $states | ConvertTo-Json | Out-File -Encoding utf8 snapshot.json
+          python review.py snapshot.json
+          if (!(Test-Path report.html)) { throw "No report" }
