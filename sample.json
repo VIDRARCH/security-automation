@@ -1,0 +1,26 @@
+[
+  {
+    "control": "Antivirus",
+    "enabled": true
+  },
+  {
+    "control": "RealTime",
+    "enabled": true
+  },
+  {
+    "control": "Domain",
+    "enabled": true
+  },
+  {
+    "control": "Private",
+    "enabled": false
+  },
+  {
+    "control": "Public",
+    "enabled": true
+  },
+  {
+    "control": "DriveProtection",
+    "enabled": null
+  }
+]
